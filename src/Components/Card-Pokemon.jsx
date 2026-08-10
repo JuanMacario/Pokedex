@@ -6,7 +6,7 @@ const CardPokemon = ({ name, image, type }) => {
 
     return (
         <>
-            <Card style={{ width: '18rem' }}>
+            <Card key={name} style={{ width: '18rem' }}>
                 <Card.Img variant="top" src={image} />
                 <Card.Body>
                     <Card.Title>{name}</Card.Title>

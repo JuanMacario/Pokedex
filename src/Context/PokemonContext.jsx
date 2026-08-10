@@ -6,7 +6,7 @@ const PokemonContext = createContext()
 const PokemonProvider = ({ children }) => {
 
     const getPokemon = async () => {
-        const response = await apiClient.get('/pokemon', { params: { limit: 500 } })
+        const response = await apiClient.get('/pokemon', { params: { limit: 151 } })
 
         const conjuntoPokemon = await Promise.all(response.data.results.map(async (item) => {
             const pokemon = await apiClient.get(item.url)
