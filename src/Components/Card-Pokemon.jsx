@@ -1,8 +1,12 @@
+import { useContext, useState } from "react"
 import { Card } from "react-bootstrap"
 import { Button } from "react-bootstrap"
+import { NavLink } from "react-router"
+import { PokemonContext } from "../Context/PokemonContext"
+import './card.css'
 
-const CardPokemon = ({ name, image, type }) => {
-
+const CardPokemon = ({ id, name, image, type, isFavorite }) => {
+    const { addFavorite } = useContext(PokemonContext)
 
     return (
         <>
@@ -13,8 +17,20 @@ const CardPokemon = ({ name, image, type }) => {
                     <Card.Text>
                         {type}
                     </Card.Text>
-                    <Button variant="primary">Ver detalles</Button>
-                    <Button variant="secondary">Agregar a Favoritos</Button>
+                    <NavLink to={`/detalle/${id}`}>
+                        <Button variant="primary">Ver detalles</Button>
+                    </NavLink>
+
+
+                    {isFavorite != undefined && <button
+                        onClick={() => {
+                            addFavorite(id)
+                        }}
+                        variant="secondary"
+                        className={`${!isFavorite ? "btn favorito" : 'btn nofavorito'}`}
+                    >{!isFavorite ? "Agregar a Favoritos" : 'En Favoritos'}</button>
+                    }
+
                 </Card.Body>
             </Card>
         </>

@@ -1,0 +1,377 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap');
+
+/* Reset de contenedor general para ocupación completa */
+.detalle-page-wrapper {
+    width: 100%;
+    min-height: 100vh;
+    background: #070a11;
+    color: #f0f6fc;
+    font-family: 'Inter', sans-serif;
+    padding: 1.5rem;
+    box-sizing: border-box;
+}
+
+/* State Loader Fullscreen */
+.fullscreen-loading {
+    height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.loading-orbit {
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(88, 166, 255, 0.15);
+    border-left-color: #58a6ff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 1.5rem;
+}
+
+@keyframes spin {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.fullscreen-loading h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: 2px;
+    color: #58a6ff;
+    margin-bottom: 0.5rem;
+}
+
+.fullscreen-loading p {
+    color: #8b949e;
+}
+
+/* Dashboard Principal Layout */
+.specimen-dashboard {
+    max-width: 1600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    height: calc(100vh - 3rem);
+}
+
+/* Header Superior */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(16, 22, 34, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 1rem 2rem;
+    backdrop-filter: blur(12px);
+}
+
+.terminal-badge {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #58a6ff;
+    letter-spacing: 1.5px;
+    display: block;
+    margin-bottom: 0.2rem;
+}
+
+.specimen-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin: 0;
+    text-transform: capitalize;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, #ffffff 40%, #58a6ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+.specimen-id-badge {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    padding: 0.4rem 1rem;
+    border-radius: 8px;
+}
+
+.status-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #31d0aa;
+    letter-spacing: 1px;
+}
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    background: #31d0aa;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #31d0aa;
+}
+
+/* Rejilla de Paneles */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1.3fr;
+    gap: 1.5rem;
+    flex: 1;
+    min-height: 0;
+    /* Para evitar desbordes */
+}
+
+/* Tarjetas/Paneles Base */
+.panel {
+    background: rgba(16, 22, 34, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding-bottom: 0.8rem;
+    margin-bottom: 1.2rem;
+}
+
+.panel-header h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #c9d1d9;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+.panel-tag {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #58a6ff;
+    opacity: 0.7;
+}
+
+/* Panel Visual */
+.panel-visual {
+    justify-content: space-between;
+}
+
+.specimen-viewport {
+    position: relative;
+    background: #0b0f19;
+    border: 1px solid rgba(56, 139, 253, 0.2);
+    border-radius: 14px;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+
+.viewport-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.specimen-render {
+    max-width: 80%;
+    max-height: 80%;
+    object-fit: contain;
+    filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.6));
+    z-index: 1;
+    transition: transform 0.3s ease;
+}
+
+.specimen-render:hover {
+    transform: scale(1.08);
+}
+
+.biometric-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.8rem;
+}
+
+.bio-card {
+    background: #0d1117;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 0.8rem;
+    text-align: center;
+}
+
+.bio-label {
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #8b949e;
+    margin-bottom: 0.3rem;
+}
+
+.bio-value {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+/* Panel de Clasificación y Habilidades */
+.panel-classification {
+    gap: 1.5rem;
+}
+
+.sub-label {
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #8b949e;
+    letter-spacing: 1px;
+    margin-bottom: 0.8rem;
+}
+
+.type-chips {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.type-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 1.2rem;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 10px;
+    color: #38bdf8;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.abilities-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.ability-pill {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0d1117;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.hidden-badge {
+    font-size: 0.6rem;
+    background: rgba(255, 0, 85, 0.2);
+    color: #ff0055;
+    border: 1px solid #ff0055;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+}
+
+/* Panel de Estadísticas */
+.stats-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    justify-content: center;
+    flex: 1;
+}
+
+.stat-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.stat-info {
+    display: flex;
+    justify-content: space-between;
+}
+
+.stat-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #c9d1d9;
+    text-transform: uppercase;
+}
+
+.stat-number {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #58a6ff;
+}
+
+.stat-track {
+    width: 100%;
+    height: 8px;
+    background: #0d1117;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.stat-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #238636 0%, #38bdf8 100%);
+    border-radius: 4px;
+    transition: width 1s ease-out;
+}
+
+/* Responsive Scaling para pantallas pequeñas */
+@media (max-width: 1024px) {
+    .specimen-dashboard {
+        height: auto;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .specimen-viewport {
+        min-height: 250px;
+    }
+}

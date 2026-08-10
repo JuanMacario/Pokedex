@@ -3,28 +3,15 @@ import { CardPokemon } from "../Components/Card-Pokemon"
 import { PokemonContext } from "../Context/PokemonContext"
 import { Form, InputGroup } from "react-bootstrap"
 import PokemonLoader from "../Components/loadingPokemon"
+import { NavLink } from "react-router"
 
 const Personajes = () => {
-    const [pokemons, setPokemons] = useState([[]])
-    const { getPokemon } = useContext(PokemonContext)
-    const [pokemonsFilter, setPokemosFilters] = useState([[]])
-    const [loadig, setloading] = useState(true)
 
-    useEffect(() => {
-        const getPoke = async () => {
-            let pokemonsApi = await getPokemon()
-            setPokemons(pokemonsApi)
-            setPokemosFilters(pokemonsApi)
-            setloading(false)
-        }
-
-        getPoke()
-    }, [])
+    const { getPokemon, pokemons, pokemonsFilter, loadig, setPokemosFilters } = useContext(PokemonContext)
 
     const buscador = (event) => {
         const PokemonEncontrado = pokemons.filter(pokemon => pokemon.name.toLowerCase().includes(event.toLowerCase()))
         setPokemosFilters(PokemonEncontrado)
-        console.log(PokemonEncontrado)
     }
 
     return (
@@ -45,6 +32,8 @@ const Personajes = () => {
                     />
                 </InputGroup>
             </section>
+
+            <NavLink to={'/favoritos'}>Ir a favoritos</NavLink>
 
             <div className="contenedor-Pokemon">
                 {loadig ? <PokemonLoader /> : pokemonsFilter.map((pokemon) => (
