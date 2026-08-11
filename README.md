@@ -1,16 +1,46 @@
-# React + Vite
+# Proyecto de Pokedex
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-Currently, two official plugins are available:
+Este es un proyecto realizado con React para la practica de: 
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- conceptos basicos de react
+- react-router
+- llamada a la API
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 📸 Capturas de Pantalla
 
-## Expanding the ESLint configuration
+| Vista Principal | Otra Vista |
+| :---: | :---: |
+| ![Captura 1](./public/Captura%20desde%202026-08-11%2011-25-13.png) | ![Captura 2](./public/Captura%20desde%202026-08-11%2011-25-18.png) | 
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+![Captura 1](./public/Captura%20desde%202026-08-11%2011-25-34.png)  ![Captura 1](./public/Captura%20desde%202026-08-11%2011-25-38.png)
+
+
+
+<!-- ---
+
+## 🚀 Características Principales
+
+* **Característica 1:** Descripción breve de lo que hace.
+* **Característica 2:** Descripción breve de lo que hace.
+* **Característica 3:** Descripción breve de lo que hace.
+
+--- -->
+<!-- 
+## 🛠️ Tecnologías Utilizadas
+
+* [Tecnología/Framework 1](https://link.com)
+* [Tecnología/Framework 2](https://link.com)
+* [Librería/Herramienta 3](https://link.com)
+
+--- -->
+
+## ⚙️ Instalación y Configuración
+
+Sigue estos pasos para ejecutar el proyecto de forma local:
+
+1. **Clona el repositorio:**
+   ```bash
+   git clone [https://github.com/tu-usuario/tu-repositorio.git](https://github.com/tu-usuario/tu-repositorio.git)
