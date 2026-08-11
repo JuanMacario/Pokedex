@@ -1,0 +1,198 @@
+/* ==========================================================================
+   PÁGINA DE PERSONAJES / CATÁLOGO
+   ========================================================================== */
+
+.page-pokemon {
+    min-height: 100vh;
+    background-color: var(--bg-dark, #070d19);
+    /* Rejilla de laboratorio de fondo */
+    background-image:
+        radial-gradient(circle at 50% 10%, rgba(0, 119, 255, 0.12) 0%, transparent 50%),
+        linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 40px 40px, 40px 40px;
+    color: #e5f4ff;
+    padding: 40px 20px;
+}
+
+.page-pokemon-container {
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+/* --- Panel de Búsqueda y Header --- */
+.buscador-Pokemon {
+    background: rgba(12, 25, 48, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 240, 255, 0.25);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 32px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37),
+        inset 0 0 15px rgba(0, 240, 255, 0.05);
+}
+
+.buscador-Pokemon-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.terminal-path {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.75rem;
+    color: #00f0ff;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.title-group h2 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 1px;
+    margin: 0 0 6px 0;
+    text-transform: uppercase;
+}
+
+.title-group p {
+    color: #83a0c1;
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+/* Botón Ir a Favoritos */
+.btn-favorites-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0, 240, 255, 0.08);
+    border: 1px solid rgba(0, 240, 255, 0.3);
+    color: #00f0ff;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-favorites-nav:hover {
+    background: #00f0ff;
+    color: #040914;
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.5);
+}
+
+/* --- Input y Controles de Navegación --- */
+.search-controls-wrapper {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.pokemon-search-input {
+    flex: 1;
+    min-width: 280px;
+}
+
+.search-icon-addon {
+    background: rgba(4, 10, 22, 0.8) !important;
+    border: 1px solid rgba(0, 240, 255, 0.3) !important;
+    border-right: none !important;
+    color: #00f0ff !important;
+}
+
+.cyber-input {
+    background: rgba(4, 10, 22, 0.8) !important;
+    border: 1px solid rgba(0, 240, 255, 0.3) !important;
+    border-left: none !important;
+    color: #ffffff !important;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.9rem;
+}
+
+.cyber-input::placeholder {
+    color: #517196;
+}
+
+.cyber-input:focus {
+    background: rgba(4, 15, 35, 0.9) !important;
+    border-color: #00f0ff !important;
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.3) !important;
+}
+
+/* Botones de Paginación */
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-cyber-nav {
+    background: rgba(0, 240, 255, 0.1);
+    border: 1px solid rgba(0, 240, 255, 0.3);
+    color: #00f0ff;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.btn-cyber-nav:hover:not(:disabled) {
+    background: rgba(0, 240, 255, 0.25);
+    border-color: #00f0ff;
+    box-shadow: 0 0 12px rgba(0, 240, 255, 0.4);
+    color: #ffffff;
+}
+
+.btn-cyber-nav:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #83a0c1;
+}
+
+.page-indicator {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #ffffff;
+    background: rgba(4, 10, 22, 0.9);
+    padding: 7px 12px;
+    border-radius: 4px;
+    border: 1px solid rgba(0, 240, 255, 0.2);
+}
+
+/* ==========================================================================
+   GRID CONTENEDOR DE CARDS POKÉMON
+   ========================================================================== */
+
+.contenedor-Pokemon {
+    display: grid;
+    /* Grid responsive automático */
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+    width: 100%;
+}
+
+/* Adaptación Mobile */
+@media (max-width: 768px) {
+    .search-controls-wrapper {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pagination-controls {
+        justify-content: space-between;
+    }
+}

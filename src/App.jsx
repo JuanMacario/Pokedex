@@ -5,7 +5,7 @@ import { Home } from './Pages/Home'
 import { Personajes } from './Pages/Personajes'
 import { PokemonProvider } from './Context/PokemonContext'
 import { DetallePokemon } from './Pages/DetallePokemon'
-import { Favorites } from './Pages/favoritos'
+import Favorites from './Pages/favoritos'
 
 function App() {
 

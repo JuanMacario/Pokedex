@@ -1,7 +1,284 @@
-.favorito {
-    background-color: #58a6ff !important;
+/* ==========================================================================
+   TARJETA POKÉDEX CYBER-LAB
+   ========================================================================== */
+
+.pokedex-hitech-card {
+    background: rgba(10, 22, 42, 0.75) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--border-cyan, rgba(0, 240, 255, 0.25)) !important;
+    border-radius: 12px !important;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4),
+        inset 0 0 12px rgba(0, 240, 255, 0.05);
 }
 
-.nofavorito {
-    background-color: rgb(221, 54, 87) !important;
+/* Efecto al pasar el cursor sobre la tarjeta */
+.pokedex-hitech-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--cyan-primary, #00f0ff) !important;
+    box-shadow: 0 8px 30px rgba(0, 240, 255, 0.25),
+        inset 0 0 18px rgba(0, 240, 255, 0.12);
+}
+
+/* --- Cabecera de Estado (ID + LED) --- */
+.card-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px 8px;
+    background: rgba(4, 10, 22, 0.6);
+    border-bottom: 1px solid rgba(0, 240, 255, 0.15);
+}
+
+.card-id-badge {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--cyan-primary, #00f0ff);
+    letter-spacing: 1.5px;
+    background: rgba(0, 240, 255, 0.1);
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid rgba(0, 240, 255, 0.2);
+}
+
+.card-status-dot {
+    width: 7px;
+    height: 7px;
+    background-color: var(--cyan-primary, #00f0ff);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--cyan-primary, #00f0ff);
+}
+
+/* --- Visor Holográfico del Pokémon --- */
+.pokemon-viewport {
+    position: relative;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 50%, rgba(0, 150, 255, 0.15) 0%, rgba(4, 12, 28, 0.9) 85%);
+    border-bottom: 1px solid rgba(0, 240, 255, 0.15);
+    overflow: hidden;
+}
+
+/* Rejilla holográfica de fondo */
+.viewport-grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:
+        linear-gradient(rgba(0, 240, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.08) 1px, transparent 1px);
+    background-size: 16px 16px;
+    opacity: 0.6;
+}
+
+/* Luz ambiental central */
+.viewport-ambient-light {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, rgba(0, 240, 255, 0.35) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.pokedex-hitech-card:hover .viewport-ambient-light {
+    width: 140px;
+    height: 140px;
+    background: radial-gradient(circle, rgba(0, 240, 255, 0.55) 0%, transparent 70%);
+}
+
+/* Imagen/Sprite */
+.pokemon-sprite {
+    max-height: 140px;
+    width: auto;
+    object-fit: contain;
+    z-index: 2;
+    filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.3));
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.3s ease;
+}
+
+.pokedex-hitech-card:hover .pokemon-sprite {
+    transform: scale(1.12) translateY(-4px);
+    filter: drop-shadow(0 0 18px rgba(0, 240, 255, 0.6));
+}
+
+/* --- Cuerpo de la Tarjeta --- */
+.pokedex-card-body {
+    padding: 16px !important;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.pokemon-meta-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.pokemon-name {
+    font-size: 1.15rem !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0 !important;
+}
+
+.pokemon-type-badge {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.7rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--cyan-primary, #00f0ff);
+    background: rgba(0, 240, 255, 0.12);
+    border: 1px solid rgba(0, 240, 255, 0.3);
+    padding: 3px 10px;
+    border-radius: 4px;
+}
+
+/* --- Botones y Acciones --- */
+.card-actions-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-link-btn {
+    text-decoration: none;
+    width: 100%;
+}
+
+/* Estilo base para los botones Cyber */
+.btn-cyber {
+    width: 100%;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.8rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 8px 12px !important;
+    border-radius: 6px !important;
+    transition: all 0.25s ease !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+/* Botón "Ver detalles" */
+.btn-details {
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(26, 117, 255, 0.4)) !important;
+    border: 1px solid var(--border-cyan, rgba(0, 240, 255, 0.4)) !important;
+    color: #ffffff !important;
+}
+
+.btn-details:hover {
+    background: linear-gradient(135deg, #00f0ff, #1a75ff) !important;
+    color: #040914 !important;
+    border-color: #00f0ff !important;
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.5);
+}
+
+/* Estado: NO FAVORITO (Agregar) */
+button.btn-cyber.favorito {
+    background: rgba(136, 192, 208, 0.05);
+    border: 1px dashed rgba(0, 240, 255, 0.3);
+    color: var(--cyan-primary, #00f0ff);
+}
+
+button.btn-cyber.favorito:hover {
+    background: rgba(0, 240, 255, 0.15);
+    border-style: solid;
+    border-color: var(--cyan-primary, #00f0ff);
+    box-shadow: 0 0 12px rgba(0, 240, 255, 0.3);
+}
+
+/* Estado: EN FAVORITOS (Guardado) */
+button.btn-cyber.nofavorito {
+    background: rgba(52, 199, 89, 0.12);
+    border: 1px solid rgba(52, 199, 89, 0.5);
+    color: #34c759;
+}
+
+button.btn-cyber.nofavorito:hover {
+    background: rgba(255, 59, 48, 0.15);
+    border-color: rgba(255, 59, 48, 0.6);
+    color: #ff3b30;
+}
+
+/* ==========================================================================
+   VISOR Y TAMAÑO DE IMAGEN (ACTUALIZADO)
+   ========================================================================== */
+
+/* Visor sin fondo sólido y un poco más alto para dar espacio a la imagen grande */
+.pokemon-viewport {
+    position: relative;
+    height: 220px;
+    /* Aumentamos la altura de 180px a 220px */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    /* Eliminamos el fondo sólido oscuro */
+    border-bottom: 1px solid rgba(0, 240, 255, 0.15);
+    overflow: hidden;
+}
+
+/* Rejilla holográfica de fondo (mantiene la sensación de laboratorio) */
+.viewport-grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:
+        linear-gradient(rgba(0, 240, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.08) 1px, transparent 1px);
+    background-size: 16px 16px;
+    opacity: 0.4;
+}
+
+/* Luz ambiental central (sutil destello atrás del Pokémon sin ser fondo sólido) */
+.viewport-ambient-light {
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    background: radial-gradient(circle, rgba(0, 240, 255, 0.25) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.pokedex-hitech-card:hover .viewport-ambient-light {
+    width: 180px;
+    height: 180px;
+    background: radial-gradient(circle, rgba(0, 240, 255, 0.45) 0%, transparent 70%);
+}
+
+/* Sprite/Imagen del Pokémon (Más grande) */
+.pokemon-sprite {
+    max-height: 180px;
+    /* Aumentado de 140px a 180px */
+    max-width: 90%;
+    object-fit: contain;
+    z-index: 2;
+    filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.3));
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.3s ease;
+}
+
+.pokedex-hitech-card:hover .pokemon-sprite {
+    transform: scale(1.15) translateY(-6px);
+    /* Elevación un poco más pronunciada */
+    filter: drop-shadow(0 0 20px rgba(0, 240, 255, 0.7));
 }
